@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Выбор монитора</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 15px;
+            background-color: #f4f4f4;
+            margin: 0;
+        }
+        label {
+            font-size: 16px;
+            display: block;
+            margin-bottom: 8px;
+        }
+        select {
+            width: 100%;
+            max-width: 300px;
+            padding: 10px;
+            font-size: 16px;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            background-color: white;
+            cursor: pointer;
+        }
+        select:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+        #models {
+            margin-top: 20px;
+            display: grid;
+            gap: 10px;
+        }
+        .model-button {
+            background: #007bff;
+            color: white;
+            padding: 14px;
+            text-align: center;
+            border-radius: 8px;
+            font-size: 15px;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .model-button:hover {
+            background: #0056b3;
+        }
+        .model-button:active {
+            transform: translateY(1px);
+        }
+        .price {
+            font-size: 13px;
+            opacity: 0.9;
+            margin-top: 4px;
+        }
+        .model-img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 6px;
+            margin-top: 8px;
+        }
+        @media (min-width: 600px) {
+            select {
+                width: 300px;
+            }
+            #models {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (min-width: 900px) {
+            #models {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <label for="brand">Выберите бренд:</label>
+    <select id="brand" name="brand">
+        <option value="" disabled selected>Выберите бренд...</option>
+        <option value="lenovo">LENOVO</option>
+        <option value="msi">MSI</option>
+        <option value="redmi">REDMI</option>
+        <option value="lg">LG</option>
+        <option value="benq">BENQ</option>
+        <option value="dell">DELL</option>
+        <option value="samsung">SAMSUNG</option>
+    </select>
+
+    <div id="models"></div>
+
+    <script>
+        const telegramLink = "https://t.me/idrisov_jasurbek";
+
+        const modelsData = {
+            lenovo: [
+                {name: "LENOVO LEGION R24E FULL HD 180 HZ", price: "119$", link: "https://www.elesen.lt/en/it/monitors/monitors/67ccgac4eu/lenovo-legion-r24e-23-8-fhd-ips-180-hz-black-monitor"}
+            ],
+            msi: [
+                {name: "MSI MAG 345CQ UWQHD 3440X1440 180 HZ", price: "248$", link: "https://www.newegg.com/msi-mag345cqr-34-uwqhd-180-hz-va-metallic-black-rgb/p/N82E16824475371?srsltid=AfmBOopf1b31Gy6IMcXqZtTRAeTKiXIe40cQgOW8vwAlWTIkBpSZ4kfn"}
+            ],
+            redmi: [
+                {name: "REDMI G27Q 2K 200HZ", price: "165$", link: "https://ximion.ru/kompyuternaya-tekhnika/monitory/redmi-display/monitor-xiaomi-redmi-g27q-2026-200hz-27-p27qdc-rg/"},
+                {name: "Redmi 27 100hz", price: "94$", link: "https://pcmarket.uz/product/redmi-27-g27-xg27g-gaming-monitor-ips-165hz-1mc-fhd-1920x1080-vga-hdmi/"},
+                {name: "Redmi 24 100hz", price: "73$", link: "https://pcmarket.uz/product/redmi-27-g27-xg27g-gaming-monitor-ips-165hz-1mc-fhd-1920x1080-vga-hdmi/"},
+                {name: "Redmi 34 3440x1440 180 hz", price: "260$", link: "https://pcmarket.uz/product/redmi-34-g34wq-curved-gaming-monitor-va-180z-1mc-uhd-3440-h-1440-hdmi-display-port/"}
+            ],
+            lg: [
+                {name: "24MR400 FHD 100HZ IPS FLAT", price: "110$", link: "https://www.lg.com/sa_en/monitors/fhd-qhd/24mr400-b/"},
+                {name: "24GS50F FHD 180HZ FLAT", price: "180$"},
+                {name: "27GS50F FHD 180HZ FLAT", price: "190$"},
+                {name: "27GS60QC 2K 180HZ VA CURVED", price: "285$"},
+                {name: "27UP550 4K 60HZ IPS FLAT", price: "390$"},
+                {name: "27UP850K 4K 60HZ IPS FLAT", price: "450$"},
+                {name: "27GS75Q 2K 200HZ IPS FLAT", price: "350$"},
+                {name: "32GS60QC 2K 180HZ VA CURVED", price: "350$"},
+                {name: "32GS75Q 2K 180HZ IPS FLAT", price: "440$"},
+                {name: "32GS95UV 4K 240HZ OLED FLAT", price: "1450$"},
+                {name: "34GP63A 3K 160HZ CURVED", price: "440$"},
+                {name: "34WR55QC 3K 100HZ CURVED", price: "430$"},
+                {name: "34WQ75C 3K 60HZ CURVED IPS", price: "550$"}
+            ],
+            benq: [
+                {name: "XL2586X FHD 540HZ FAST TN FLAT", price: "1220$", img: "https://asset.openshop.uz/storage/uploads/products/photos/202509/ECedWpLImYkkXqp5dav6m2vPIwZ424VO.jpg"}
+            ],
+            dell: [
+                {name: "S2425H FHD 100HZ IPS FLAT", price: "170$"},
+                {name: "AW2525HM FHD 320HZ FAST IPS FLAT", price: "390$"},
+                // ... (остальные модели DELL как раньше)
+                {name: "U4924DW 5K 60HZ IPS CURVED", price: "1550$", img: "https://asset.openshop.uz/storage/uploads/products/photos/202507/5L8KN2zlVagTKXJMZ1RiIN5ljwo15toS.png"}
+            ],
+            samsung: [
+                {name: "LS24C360EAMXUE FHD 75HZ CURVED", price: "115$"},
+                // ... (остальные модели SAMSUNG)
+                {name: "LS34C650GAMXUE 3K 100HZ CURVED", price: "550$", img: "https://asset.openshop.uz/storage/uploads/products/photos/202506/NscRwO4Gzvaug2Z8MvmWq4e3UI2mFoygwuFpPYsy.jpg"}
+            ]
+        };
+
+        const brandSelect = document.getElementById('brand');
+        const modelsDiv = document.getElementById('models');
+
+        brandSelect.addEventListener('change', function() {
+            const selected = this.value;
+            modelsDiv.innerHTML = '';
+
+            if (selected && modelsData[selected]) {
+                modelsData[selected].forEach(model => {
+                    const button = document.createElement('div');
+                    button.className = 'model-button';
+                    button.onclick = () => window.open(telegramLink, '_blank');
+
+                    let html = `<strong>${model.name}</strong><div class="price">${model.price}</div>`;
+                    if (model.img) {
+                        html += `<img class="model-img" src="${model.img}" alt="${model.name}">`;
+                    }
+                    button.innerHTML = html;
+                    modelsDiv.appendChild(button);
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>
